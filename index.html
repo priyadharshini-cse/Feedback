@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Hub | Share Your Thoughts</title>
+    <meta name="description" content="A premium feedback collection platform to hear your voice.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Inline CSS for initial load -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">Feedback<span>Hub</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" id="nav-home">Home</a></li>
+                <li><a href="#" id="nav-admin">Admin Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Feedback Form Section -->
+        <section id="feedback-section" class="active-view">
+            <div class="hero-content">
+                <h1 class="reveal-text">Your Voice <span>Matters</span></h1>
+                <p class="subtitle fade-in">Help us improve by sharing your thoughts, ideas, or concerns. We're listening.</p>
+            </div>
+
+            <div class="glass-card feedback-card fade-up">
+                <form id="feedback-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="user-name">Full Name</label>
+                            <input type="text" id="user-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="user-email">Email Address</label>
+                            <input type="email" id="user-email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="feedback-category">Category</label>
+                        <select id="feedback-category" required>
+                            <option value="" disabled selected>Select a category</option>
+                            <option value="improvement">Feature Improvement</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="praise">Positive Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="feedback-message">Your Message</label>
+                        <textarea id="feedback-message" rows="5" placeholder="Tell us more about your experience..." required></textarea>
+                    </div>
+
+                    <div class="rating-group">
+                        <p>How would you rate your experience?</p>
+                        <div class="stars">
+                            <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="Amazing">★</label>
+                            <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="Good">★</label>
+                            <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="Average">★</label>
+                            <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="Poor">★</label>
+                            <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="Very Poor">★</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submit-btn">
+                        <span>Submit Feedback</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="admin-section">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+                <button id="clear-all-btn" class="btn-outline">Clear All Data</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card glass-card">
+                    <span class="stat-value" id="total-feedback">0</span>
+                    <span class="stat-label">Total Submissions</span>
+                </div>
+                <div class="stat-card glass-card">
+                    <span class="stat-value" id="avg-rating">0.0</span>
+                    <span class="stat-label">Average Rating</span>
+                </div>
+            </div>
+
+            <div class="feedback-list" id="feedback-list">
+                <!-- Feedback items will be injected here -->
+                <div class="empty-state">
+                    <p>No feedback collected yet.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <p>&copy; 2026 FeedbackHub. Handcrafted with ✨</p>
+    </footer>
+
+    <!-- Success Toast -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <span class="toast-icon">✅</span>
+            <span class="toast-message">Feedback submitted successfully!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
